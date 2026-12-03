@@ -1,0 +1,41 @@
+{
+  "model": "linear ridge imitation baseline",
+  "train_episodes": [
+    "episode_000.npz",
+    "episode_001.npz",
+    "episode_002.npz",
+    "episode_003.npz",
+    "episode_004.npz",
+    "episode_005.npz",
+    "episode_006.npz"
+  ],
+  "test_episode": "episode_007.npz",
+  "features": [
+    "joint positions",
+    "initial block position",
+    "oracle task stage"
+  ],
+  "target": "current actuator position targets",
+  "metric": "mean absolute error in meters, by actuator",
+  "model_mae_m": [
+    0.005649298145263257,
+    0.0061093584282959565,
+    0.0019071520981660548,
+    0.0012007200304235178,
+    0.0012007200304235178
+  ],
+  "hold_current_position_mae_m": [
+    0.005157673410915321,
+    0.0028284407726836686,
+    0.006832435159837667,
+    0.002795028175754708,
+    0.002746965347235419
+  ],
+  "test_samples": 134,
+  "limitations": [
+    "Offline held-out action prediction only; model was not rolled out in MuJoCo.",
+    "Oracle task stage and exact simulated positions are provided.",
+    "Only eight synthetic scripted demonstrations; no human data or VLA.",
+    "Nearby training samples and simple scripted trajectories make this a weak generalization test."
+  ]
+}
