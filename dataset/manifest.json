@@ -1,0 +1,193 @@
+{
+  "name": "MuJoCo Cartesian pick-and-place demonstrations",
+  "mujoco_version": "4.0.1",
+  "seed": 42,
+  "task": "Pick up block and place in tray",
+  "demonstrator": "scripted expert, no human demonstrations",
+  "simulation_timestep_s": 0.002,
+  "sample_period_s": 0.05,
+  "stages": [
+    "approach",
+    "descend",
+    "grasp",
+    "lift",
+    "transport",
+    "lower",
+    "release",
+    "retreat"
+  ],
+  "action_definition": "position actuator targets for x,y,z,fingerL,fingerR; finger axes and qpos measured in meters",
+  "data_channels": [
+    "time_s",
+    "robot_qpos",
+    "robot_qvel",
+    "action_target",
+    "object_xyz",
+    "tool_xyz",
+    "stage_id",
+    "finger_contacts"
+  ],
+  "success_definition": "block center inside tray bounds and below 0.065m at episode end",
+  "caveats": [
+    "Synthetic scripted demonstrations; no real human or wearable data.",
+    "Cartesian gantry, not a six-axis articulated robot or humanoid.",
+    "MuJoCo exact simulated state and contact indicators are simulator ground truth, not real-world measurements.",
+    "Recorded observation/action samples are post-step states paired with current held actuator commands; video and sampled arrays share sampling times.",
+    "Contact is binary at sampling instants, not measured force.",
+    "This is an initial collection pipeline, not a trained VLA or established human-to-robot mapping."
+  ],
+  "episodes": [
+    {
+      "episode": 0,
+      "block_start": [
+        -0.1139065927166055,
+        -0.06977944963967164,
+        0.026
+      ],
+      "success": true,
+      "lifted": true,
+      "both_fingers_contact": true,
+      "samples": 134,
+      "video": "episode_000.mp4",
+      "data": "episode_000.npz",
+      "final_object_xyz": [
+        0.24015644588495016,
+        0.12880837296011916,
+        0.03249030772629134
+      ]
+    },
+    {
+      "episode": 1,
+      "block_start": [
+        -0.10121031201329261,
+        -0.02842111535050179,
+        0.026
+      ],
+      "success": true,
+      "lifted": true,
+      "both_fingers_contact": true,
+      "samples": 134,
+      "video": "episode_001.mp4",
+      "data": "episode_001.npz",
+      "final_object_xyz": [
+        0.24015125501928503,
+        0.12879845711555113,
+        0.032490307726291384
+      ]
+    },
+    {
+      "episode": 2,
+      "block_start": [
+        -0.21587339781685258,
+        0.016099576261880938,
+        0.026
+      ],
+      "success": true,
+      "lifted": true,
+      "both_fingers_contact": true,
+      "samples": 134,
+      "video": "episode_002.mp4",
+      "data": "episode_002.npz",
+      "final_object_xyz": [
+        0.24020067278658305,
+        0.1288130517053526,
+        0.03249030772629134
+      ]
+    },
+    {
+      "episode": 3,
+      "block_start": [
+        -0.11582904470144705,
+        -0.014229711155687413,
+        0.026
+      ],
+      "success": true,
+      "lifted": true,
+      "both_fingers_contact": true,
+      "samples": 134,
+      "video": "episode_003.mp4",
+      "data": "episode_003.npz",
+      "final_object_xyz": [
+        0.24015747066132964,
+        0.12880484512620693,
+        0.03249030772629136
+      ]
+    },
+    {
+      "episode": 4,
+      "block_start": [
+        -0.21078295509866812,
+        -0.06793824993670927,
+        0.026
+      ],
+      "success": true,
+      "lifted": true,
+      "both_fingers_contact": true,
+      "samples": 134,
+      "video": "episode_004.mp4",
+      "data": "episode_004.npz",
+      "final_object_xyz": [
+        0.24019816860828172,
+        0.12883010354340632,
+        0.03249030772629141
+      ]
+    },
+    {
+      "episode": 5,
+      "block_start": [
+        -0.17438029636511282,
+        0.008282398215776282,
+        0.026
+      ],
+      "success": true,
+      "lifted": true,
+      "both_fingers_contact": true,
+      "samples": 134,
+      "video": "episode_005.mp4",
+      "data": "episode_005.npz",
+      "final_object_xyz": [
+        0.2401835834454096,
+        0.12880932464130862,
+        0.0324903077262914
+      ]
+    },
+    {
+      "episode": 6,
+      "block_start": [
+        -0.13342023198790032,
+        -0.008358141876667224,
+        0.026
+      ],
+      "success": true,
+      "lifted": true,
+      "both_fingers_contact": true,
+      "samples": 134,
+      "video": "episode_006.mp4",
+      "data": "episode_006.npz",
+      "final_object_xyz": [
+        0.24016527679375274,
+        0.1287727404963478,
+        0.03249030772629137
+      ]
+    },
+    {
+      "episode": 7,
+      "block_start": [
+        -0.16348787017590033,
+        -0.10364180451443572,
+        0.026
+      ],
+      "success": true,
+      "lifted": true,
+      "both_fingers_contact": true,
+      "samples": 134,
+      "video": "episode_007.mp4",
+      "data": "episode_007.npz",
+      "final_object_xyz": [
+        0.24017678514398497,
+        0.12882590155879972,
+        0.03249030772629139
+      ]
+    }
+  ]
+}
